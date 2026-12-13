@@ -1,5 +1,5 @@
 #!/bin/bash
-# ⚔️ UKSFTA Mikero Tools Automated Installer
+# ⚔️ TAG Mikero Tools Automated Installer
 # Installs extractpbo, derap, and required libraries for Linux.
 
 set -e
@@ -10,7 +10,7 @@ TEMP_DIR="/tmp/mikero_install"
 INSTALL_URL="https://mikero.bytex.digital/api/download?filename=depbo-tools-${MIKERO_VERSION}-linux-amd64.tgz"
 
 echo -e "\033[1;34m"
-echo " ⚔️  UKSF TASKFORCE ALPHA | MIKERO TOOLS INSTALLER"
+echo " ⚔️  TAG UK | 12th Armoured Battlegroup | MIKERO TOOLS INSTALLER"
 echo " ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo -e "\033[0m"
 

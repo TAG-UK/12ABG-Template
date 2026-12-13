@@ -16,7 +16,7 @@ KEYS_DIR = "keys"
 STEAMAPP_ID = "107410"
 
 def load_env():
-    env_paths = [os.path.join(PROJECT_ROOT, ".env"), os.path.join(PROJECT_ROOT, "..", "UKSFTA-Tools", ".env")]
+    env_paths = [os.path.join(PROJECT_ROOT, ".env"), os.path.join(PROJECT_ROOT, "..", "12ABG-Tools", ".env")]
     for env_path in env_paths:
         if os.path.exists(env_path):
             with open(env_path, "r") as f:
@@ -186,7 +186,7 @@ def sync_hemtt_launch(mod_ids):
     with open(path, "w") as f: f.writelines(new_lines)
 
 if __name__ == "__main__":
-    load_env(); parser = argparse.ArgumentParser(description="UKSFTA Mod Manager")
+    load_env(); parser = argparse.ArgumentParser(description="TAG Mod Manager")
     parser.add_argument("command", nargs='?', default="sync", choices=["sync", "identify", "verify"])
     parser.add_argument("--offline", action="store_true"); parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -209,7 +209,7 @@ if __name__ == "__main__":
             if not verify_integrity(resolved, base_path): sys.exit(1)
             sys.exit(0)
 
-        is_offline = args.offline or os.getenv("UKSFTA_OFFLINE") == "1"
+        is_offline = args.offline or os.getenv("TAG_OFFLINE") == "1"
         if initial and not is_offline and not args.dry_run:
             needs = [m for m, i in resolved.items() if i["updated"] != "0"]
             if needs:

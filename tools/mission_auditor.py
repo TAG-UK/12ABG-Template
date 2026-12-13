@@ -61,7 +61,7 @@ def get_mission_addons(pbo_path, temp_dir):
 def audit_mission(pbo_path, local_patches):
     print(f"🔮 Auditing Mission: {os.path.basename(pbo_path)}")
     
-    temp_dir = "/tmp/uksfta_audit"
+    temp_dir = "/tmp/tag_audit"
     required = get_mission_addons(pbo_path, temp_dir)
     
     if required is None:

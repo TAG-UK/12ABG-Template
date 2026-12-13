@@ -40,7 +40,7 @@ LOCK_FILE = os.path.join(PROJECT_ROOT, "mods.lock")
 MOD_SOURCES_FILE = os.path.join(PROJECT_ROOT, "mod_sources.txt")
 
 def load_env():
-    env_paths = [os.path.join(PROJECT_ROOT, ".env"), os.path.join(PROJECT_ROOT, "..", "UKSFTA-Tools", ".env")]
+    env_paths = [os.path.join(PROJECT_ROOT, ".env"), os.path.join(PROJECT_ROOT, "..", "12ABG-Tools", ".env")]
     for env_path in env_paths:
         if os.path.exists(env_path):
             with open(env_path, "r") as f:
@@ -152,7 +152,7 @@ def create_vdf(app_id, workshop_id, content_path, changelog):
 
 def main():
     load_env()
-    parser = argparse.ArgumentParser(description="UKSFTA Release Tool")
+    parser = argparse.ArgumentParser(description="TAG Release Tool")
     parser.add_argument("-p", "--patch", action="store_true", help="Bump patch")
     parser.add_argument("-m", "--minor", action="store_true", help="Bump minor")
     parser.add_argument("-M", "--major", action="store_true", help="Bump major")
@@ -221,7 +221,7 @@ def main():
     project_id = os.path.basename(PROJECT_ROOT)
     content_staging = os.path.join(HEMTT_OUT, "zip_staging")
     
-    # UKSFTA DIAMOND TIER: Flat Structure Enforcement
+    # TAG DIAMOND TIER: Flat Structure Enforcement
     # Standard Arma 3 Workshop structure requires the 'addons' folder to be in the root of the upload.
     # We point directly to the folder containing 'addons', NOT the parent @folder.
     potential_root = os.path.join(content_staging, f"@{project_id}")

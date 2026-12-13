@@ -45,27 +45,27 @@ def get_projects():
     cwd = Path.cwd()
     current = cwd
     while current != current.parent:
-        if is_project(current) and current.name.startswith("UKSFTA-"): return [current]
+        if is_project(current) and current.name.startswith("TAG-"): return [current]
         current = current.parent
     parent_dir = Path(__file__).parent.parent.parent.resolve()
     projects = []
     if parent_dir.exists():
         for d in parent_dir.iterdir():
-            if d.is_dir() and d.name.startswith("UKSFTA-") and is_project(d): projects.append(d)
+            if d.is_dir() and d.name.startswith("TAG-") and is_project(d): projects.append(d)
     return sorted(projects)
 
 def print_banner(console):
     version = "Unknown"
     v_path = Path(__file__).parent.parent / "VERSION"
     if v_path.exists(): version = v_path.read_text().strip()
-    banner = Text.assemble(("\n [!] ", "bold blue"), ("UKSF TASKFORCE ALPHA ", "bold white"), ("| ", "dim"), ("PLATINUM DEVOPS SUITE ", "bold cyan"), (f"v{version}", "bold yellow"), ("\n ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", "dim blue"))
+    banner = Text.assemble(("\n [!] ", "bold blue"), ("TAG UK | 12th Armoured Battlegroup ", "bold white"), ("| ", "dim"), ("PLATINUM DEVOPS SUITE ", "bold cyan"), (f"v{version}", "bold yellow"), ("\n ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", "dim blue"))
     console.print(banner)
 
 def cmd_help(console):
     print_banner(console)
     ws_table = Table(title="[Workspace Operations]", box=box.SIMPLE, show_header=False, title_justify="left", title_style="bold cyan")
     ws_table.add_row("[bold cyan]status   [/]", "[dim]Show git status summary[/]")
-    ws_table.add_row("[bold cyan]update   [/]", "[dim]Propagate latest UKSFTA-Tools[/]")
+    ws_table.add_row("[bold cyan]update   [/]", "[dim]Propagate latest 12ABG-Tools[/]")
     ws_table.add_row("[bold cyan]build    [/]", "[dim]Execute HEMTT build[/]")
     ws_table.add_row("[bold cyan]release  [/]", "[dim]Build and Upload to Steam Workshop[/]")
     ws_table.add_row("[bold cyan]lint     [/]", "[dim]Full Quality Suite (MD, JSON, Config, SQF)[/]")
@@ -94,7 +94,7 @@ def cmd_help(console):
     intel_table.add_row("[bold cyan]apply-updates   [/]", "[dim]Run Import Wizard for new assets[/]")
     intel_table.add_row("[bold cyan]fix-syntax      [/]", "[dim]Automated SQF/Config formatting[/]")
     intel_table.add_row("[bold cyan]check-env       [/]", "[dim]Verify local dev environment[/]")
-    intel_table.add_row("[bold cyan]self-update     [/]", "[dim]Update UKSFTA-Tools repository[/]")
+    intel_table.add_row("[bold cyan]self-update     [/]", "[dim]Update 12ABG-Tools repository[/]")
     
     console.print(ws_table); console.print(audit_table); console.print(gen_table); console.print(intel_table)
 
@@ -146,7 +146,7 @@ def cmd_gh_runs(args):
     console.print(table)
 
 def main():
-    parser = argparse.ArgumentParser(description="UKSF Taskforce Alpha Manager", add_help=False)
+    parser = argparse.ArgumentParser(description="TAG UK | 12th Armoured Battlegroup Manager", add_help=False)
     parser.add_argument("--json", action="store_true")
     subparsers = parser.add_subparsers(dest="command")
     

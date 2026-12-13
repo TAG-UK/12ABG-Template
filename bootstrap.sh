@@ -1,12 +1,12 @@
 #!/bin/bash
-# ⚔️ UKSFTA Platinum DevOps Bootstrap Script
+# ⚔️ TAG Platinum DevOps Bootstrap Script
 # This script establishes a "Diamond Grade" development environment.
 # Supported: Arch (pacman), Debian/Ubuntu (apt), Fedora/RHEL (dnf), BSD/Termux (pkg)
 
 set -e
 
 echo -e "\033[1;34m"
-echo " ⚔️  UKSF TASKFORCE ALPHA | DEVOPS BOOTSTRAP"
+echo " ⚔️  TAG UK | 12th Armoured Battlegroup | DEVOPS BOOTSTRAP"
 echo " ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo -e "\033[0m"
 
