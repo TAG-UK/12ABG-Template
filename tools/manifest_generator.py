@@ -5,7 +5,7 @@ import re
 import argparse
 from pathlib import Path
 
-# UKSFTA Global Manifest Generator
+# TAG Global Manifest Generator
 # Creates a machine-readable JSON structure of the entire unit workspace.
 
 def generate_total_manifest(root_dir, dry_run=False):
@@ -13,7 +13,7 @@ def generate_total_manifest(root_dir, dry_run=False):
     projects = []
     
     for d in sorted(root.iterdir()):
-        if d.is_dir() and d.name.startswith("UKSFTA-") and (d / ".hemtt" / "project.toml").exists():
+        if d.is_dir() and d.name.startswith("TAG-") and (d / ".hemtt" / "project.toml").exists():
             proj_info = {
                 "name": d.name,
                 "version": "0.0.0",
@@ -50,7 +50,7 @@ def generate_total_manifest(root_dir, dry_run=False):
             projects.append(proj_info)
 
     manifest = {
-        "unit": "UKSF Taskforce Alpha",
+        "unit": "TAG UK | 12th Armoured Battlegroup",
         "generated": Path(__file__).stat().st_mtime,
         "projects": projects
     }
@@ -64,7 +64,7 @@ def generate_total_manifest(root_dir, dry_run=False):
         print(f"✅ Manifest generated: {root / 'unit_manifest.json'}")
 
 def main():
-    parser = argparse.ArgumentParser(description="UKSFTA Manifest Generator")
+    parser = argparse.ArgumentParser(description="TAG Manifest Generator")
     parser.add_argument("--dry-run", action="store_true", help="Preview manifest in console")
     args = parser.parse_args()
     

@@ -1,6 +1,6 @@
-# UKSFTA Internal Tools
+# TAG Internal Tools
 
-This directory contains the Python-based logic for the UKSFTA automation pipeline.
+This directory contains the Python-based logic for the TAG automation pipeline.
 
 ## Core Tools
 

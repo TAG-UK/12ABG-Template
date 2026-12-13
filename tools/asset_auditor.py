@@ -9,7 +9,7 @@ from pathlib import Path
 # --- CONFIGURATION ---
 TOOLS_ROOT = Path(__file__).parent.parent
 DEBINARIZER = TOOLS_ROOT / "bin" / "linux-x64" / "debinarizer"
-UNIT_PREFIX = r"z\uksfta\addons"
+UNIT_PREFIX = r"z\tag\addons"
 
 def normalize_vfs(path):
     """Normalizes any path to Arma VFS standard (lowercase, backslashes)."""

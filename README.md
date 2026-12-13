@@ -1,7 +1,7 @@
-# UKSFTA Project Template
+# TAG Project Template
 
-Standard foundation for new UKSFTA mod projects. Includes pre-configured
-HEMTT settings and the UKSFTA-Tools submodule.
+Standard foundation for new TAG mod projects. Includes pre-configured
+HEMTT settings and the 12ABG-Tools submodule.
 
 ## Setup a New Project
 
@@ -23,7 +23,7 @@ HEMTT settings and the UKSFTA-Tools submodule.
 ## What is Included
 
 - `.hemtt/project.toml`: Pre-configured HEMTT project file.
-- `tools/`: UKSFTA-Tools submodule for build automation.
+- `tools/`: 12ABG-Tools submodule for build automation.
 - `mod_sources.txt`: Dependency list for Workshop synchronisation.
 
 ## Licence

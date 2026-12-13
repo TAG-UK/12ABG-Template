@@ -6,7 +6,7 @@ import struct
 import argparse
 from pathlib import Path
 
-# UKSFTA Mod Integrity Checker
+# TAG Mod Integrity Checker
 # Validates built mod folders against Steam Workshop and Arma 3 standards
 
 def check_pbo(pbo_path):
@@ -125,7 +125,7 @@ def check_integrity(mod_path, allow_unsigned=False):
     return errors, warnings
 
 def main():
-    parser = argparse.ArgumentParser(description="UKSFTA Mod Integrity Checker")
+    parser = argparse.ArgumentParser(description="TAG Mod Integrity Checker")
     parser.add_argument("path", help="Path to the built mod folder (e.g. .hemttout/release)")
     parser.add_argument("--unsigned", action="store_true", help="Allow unsigned PBOs (unit standard)")
     args = parser.parse_args()

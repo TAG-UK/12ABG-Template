@@ -8,10 +8,10 @@ if [ -d ".hemtt" ] && [ -f ".hemtt/project.toml" ]; then
     IS_MOD_PROJECT=true
 fi
 
-# 1. Forensic Audit (UKSFTA Diamond Standard)
+# 1. Forensic Audit (TAG Diamond Standard)
 # We run this BEFORE hemtt to ensure the build environment is clean.
 if [ "$IS_MOD_PROJECT" = true ] && [ -f "tools/asset_auditor.py" ]; then
-    echo "🛡️  UKSFTA Forensic Audit: Executing deep-scan..."
+    echo "🛡️  TAG Forensic Audit: Executing deep-scan..."
     python3 tools/asset_auditor.py .
     AUDIT_STATUS=$?
     
@@ -36,7 +36,7 @@ if [ "$IS_MOD_PROJECT" = true ]; then
     fi
     STATUS=$?
 else
-    echo "ℹ️  UKSFTA-Tools: Tool-only project detected. Skipping HEMTT."
+    echo "ℹ️  12ABG-Tools: Tool-only project detected. Skipping HEMTT."
     STATUS=0
     if [[ " $* " == *" release "* ]]; then
         IS_RELEASE=true
@@ -64,7 +64,7 @@ if [ $STATUS -eq 0 ]; then
         fi
         
         PROJECT_ID=$(basename "$PROJECT_ROOT")
-        ZIP_NAME="uksf task force alpha - ${PROJECT_ID,,}_${VERSION}.zip"
+        ZIP_NAME="tag uk - ${PROJECT_ID,,}_${VERSION}.zip"
         STAGING_DIR=".hemttout/zip_staging"
         rm -rf "$STAGING_DIR"
         
@@ -83,11 +83,11 @@ if [ $STATUS -eq 0 ]; then
         
         # Consolidate to Unit Hub
         CENTRAL_HUB=""
-        if [ -d "../UKSFTA-Tools/all_releases" ]; then
-            CENTRAL_HUB="../UKSFTA-Tools/all_releases"
+        if [ -d "../12ABG-Tools/all_releases" ]; then
+            CENTRAL_HUB="../12ABG-Tools/all_releases"
         fi
 
-        if [ -n "$CENTRAL_HUB" ] && [ "$PROJECT_ID" != "UKSFTA-Tools" ]; then
+        if [ -n "$CENTRAL_HUB" ] && [ "$PROJECT_ID" != "12ABG-Tools" ]; then
             echo "  - Consolidating release to Unit Hub..."
             mv "$PROJECT_ROOT/releases/$ZIP_NAME" "$CENTRAL_HUB/"
             echo "✨ Release consolidated to: $CENTRAL_HUB/$ZIP_NAME"

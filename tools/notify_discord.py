@@ -47,7 +47,7 @@ def send_discord_notification(webhook_url, content=None, embed=None, dry_run=Fal
     except Exception as e: print(f"Failed: {e}")
 
 def main():
-    parser = argparse.ArgumentParser(description="UKSFTA Discord Notifier")
+    parser = argparse.ArgumentParser(description="TAG Discord Notifier")
     parser.add_argument("--message")
     parser.add_argument("--type", choices=["update", "release", "alert"], default="update")
     parser.add_argument("--title")
@@ -70,7 +70,7 @@ def main():
             "description": f"New content has been integrated into the **{project_name}** repository.",
             "color": 0x3498db,
             "fields": [],
-            "footer": {"text": "UKSFTA DevOps | Modset Intelligence"},
+            "footer": {"text": "TAG DevOps | Modset Intelligence"},
             "timestamp": datetime.datetime.now(datetime.UTC).isoformat()
         }
 
@@ -101,11 +101,11 @@ def main():
 
     # 2. Manual/Generic Logic
     if args.message or args.title:
-        title = args.title if args.title else f"UKSFTA Development {args.type.capitalize()}"
+        title = args.title if args.title else f"TAG Development {args.type.capitalize()}"
         color = 0x3498db
         if args.type == "release": color = 0x2ecc71
         elif args.type == "alert": color = 0xe74c3c
-        embed = {"title": title, "description": args.message or "Update in progress.", "color": color, "footer": {"text": "UKSFTA DevOps"}, "timestamp": datetime.datetime.utcnow().isoformat()}
+        embed = {"title": title, "description": args.message or "Update in progress.", "color": color, "footer": {"text": "TAG DevOps"}, "timestamp": datetime.datetime.utcnow().isoformat()}
         send_discord_notification(webhook_url, embed=embed, dry_run=args.dry_run)
         if not args.dry_run: print("✅ Manual notification sent.")
         return

@@ -4,7 +4,7 @@ import sys
 import re
 from pathlib import Path
 
-# UKSFTA Living API Manual Generator
+# TAG Living API Manual Generator
 # Scans all addons for BIS-style headers and generates a categorized Markdown manual.
 
 def parse_header(content):
@@ -36,7 +36,7 @@ def generate_docs(project_path):
     root = Path(project_path)
     print(f"📖 Generating Master API Manual for: {root.name}")
     
-    output_md = f"# 🛠 UKSFTA Function Library: {root.name}\n\n"
+    output_md = f"# 🛠 TAG Function Library: {root.name}\n\n"
     output_md += "Automatically generated API reference for unit components.\n\n"
     
     addons_dir = root / "addons"
